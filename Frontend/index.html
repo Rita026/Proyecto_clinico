@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Clínico Seguro - HME</title>
+    <style>
+
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #a76817; border-bottom: 2px solid #bc2a7a; padding-bottom: 10px; }
+        textarea, input[type="text"] { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #3e1471; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px; }
+        button:hover { background-color: #218838; }
+        .status { margin-top: 20px; padding: 10px; border-radius: 4px; background-color: #e9ecef; }
+        .success { background-color: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border-color: #f5c6cb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Sistema Clínico Seguro (AES, RSA, SHA-256)</h1>
+
+        <h2>Autenticación de Médico (Argon2 Hash)</h2>
+        <label for="authId">ID de Médico:</label>
+        <input type="text" id="authId" placeholder="Ej: DR42">
+        <label for="authPassword">Contraseña:</label>
+        <input type="text" id="authPassword" placeholder="Contraseña Segura">
+        <button onclick="registerUser()">Registrar</button>
+        <button onclick="loginUser()" style="background-color: #007bff;">Iniciar Sesión</button>
+        <div id="authStatus" class="status"></div>
+
+        <hr>
+
+        <h2>1. Guardar Historial Médico (Cifrar y Firmar)</h2>
+        <label for="saveId">ID del Paciente/Historial:</label>
+        <input type="text" id="saveId" placeholder="Ej: P001">
+        
+        <label for="hmeContent">Contenido del Historial Médico:</label>
+        <textarea id="hmeContent" rows="8" placeholder="Diagnóstico, Tratamiento, Notas del Médico..."></textarea>
+        <button onclick="saveRecord()">Guardar de Forma Segura</button>
+        <div id="saveStatus" class="status"></div>
+
+        <hr>
+
+        <h2>2. Ver Historial Médico (Descifrar y Verificar)</h2>
+        <label for="viewId">ID del Paciente a Buscar:</label>
+        <input type="text" id="viewId" placeholder="Ej: P001">
+        <button onclick="viewRecord()">Buscar y Descifrar</button>
+
+        <div id="viewStatus" class="status"></div>
+        <pre id="decryptedContent" style="white-space: pre-wrap; background: #f0f0f0; padding: 10px; border: 1px solid #ccc;"></pre>
+    </div>
+
+    <script src="src/js/app.js"></script>
+</body>
+</html>
